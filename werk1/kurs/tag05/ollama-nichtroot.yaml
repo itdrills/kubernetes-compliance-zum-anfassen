@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ollama-nichtroot
+spec:
+  securityContext:
+    runAsNonRoot: true
+  containers:
+    - name: ollama
+      image: docker.io/ollama/ollama:0.40.19

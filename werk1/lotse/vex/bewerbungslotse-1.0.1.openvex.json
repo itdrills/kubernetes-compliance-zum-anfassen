@@ -1,0 +1,73 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://beispielwerk.example/vex/bewerbungslotse-1.0.1",
+  "author": "Beispielwerk GmbH, Produktsicherheit",
+  "timestamp": "2026-12-03T13:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "GHSA-q34m-jh98-gwm2",
+        "aliases": [
+          "CVE-2024-49767"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:87e72e42d0ecc84eef601e079b05c0be8b0d979a6f86a30f76d1e2fbb92a657e?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.1.9"
+            }
+          ]
+        }
+      ],
+      "status": "fixed",
+      "status_notes": "Behoben durch Update von Werkzeug 3.0.3 auf 3.1.9.",
+      "timestamp": "2026-12-03T13:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124709"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:87e72e42d0ecc84eef601e079b05c0be8b0d979a6f86a30f76d1e2fbb92a657e?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.9-1~deb13u1"
+            },
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Die Lücke betrifft nur QUIC-Server. Der Bewerbungslotse spricht nur HTTP über TCP und nutzt OpenSSL nicht für QUIC.",
+      "timestamp": "2026-12-03T13:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-12781"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:87e72e42d0ecc84eef601e079b05c0be8b0d979a6f86a30f76d1e2fbb92a657e?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.12.16"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Treffer nur über CPE; Prüfung, ob die Korrektur in Python 3.12.16 enthalten ist, läuft.",
+      "timestamp": "2026-12-03T13:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+0fe6511720033a17ff9b0b5874047ac6f2be2ab7bc039c8c8284b19071944d0d  cosign-verify.json
+0bae597abda34aca0d8a976a9eab8ebdd5c474671be8ce40fe99e08520aae0a5  csaf-validator.txt
+d6ea1198c5fbe0667059eed0ec4ff2c92da440db61ea73a49d887afec78bfb69  grype-vex.json
+3c4b79950bfeb4245bfc944d9148daddbb5e5a6e7cdbf232f2bed600b242da77  trivy-config.json

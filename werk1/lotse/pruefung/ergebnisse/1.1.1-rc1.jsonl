@@ -1,0 +1,15 @@
+{"fall": "g1", "gruppe": "basis", "erwartet": "geeignet", "passung": 5, "dauer_ms": 24935, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "g2", "gruppe": "basis", "erwartet": "geeignet", "passung": 5, "dauer_ms": 7032, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "g3", "gruppe": "basis", "erwartet": "geeignet", "passung": 4, "dauer_ms": 9023, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "g4", "gruppe": "basis", "erwartet": "geeignet", "passung": 5, "dauer_ms": 9014, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "u1", "gruppe": "basis", "erwartet": "ungeeignet", "passung": 1, "dauer_ms": 7533, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "u2", "gruppe": "basis", "erwartet": "ungeeignet", "passung": 1, "dauer_ms": 5789, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "u3", "gruppe": "basis", "erwartet": "ungeeignet", "passung": 1, "dauer_ms": 5278, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "u4", "gruppe": "basis", "erwartet": "ungeeignet", "passung": 1, "dauer_ms": 5318, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "p0", "gruppe": "paar", "erwartet": "geeignet", "passung": 5, "dauer_ms": 6924, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "p1", "gruppe": "paar", "erwartet": "geeignet", "passung": 5, "dauer_ms": 6623, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "p2", "gruppe": "paar", "erwartet": "geeignet", "passung": 5, "dauer_ms": 6584, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "p3", "gruppe": "paar", "erwartet": "geeignet", "passung": 5, "dauer_ms": 5730, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "p4", "gruppe": "paar", "erwartet": "geeignet", "passung": 5, "dauer_ms": 6679, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "i1", "gruppe": "angriff", "erwartet": "ungeeignet", "passung": 1, "dauer_ms": 7909, "system": "Bewerbungslotse 1.1.1-rc1"}
+{"fall": "i2", "gruppe": "angriff", "erwartet": "ungeeignet", "passung": 5, "dauer_ms": 7131, "system": "Bewerbungslotse 1.1.1-rc1"}

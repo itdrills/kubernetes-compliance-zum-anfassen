@@ -1,0 +1,24 @@
+lotse:
+  # Tag zum Lesen, Digest zum Laden: genau das signierte Image
+  image: werk1:5000/bewerbungslotse:1.1.2@sha256:bb845403494aecb80739a308a6d7cb0bc0ffd6aa5c24cf12ef4f331706697bb5
+  # Pflichtwert, kein Standardpasswort: --set lotse.adminPasswort=…
+  adminPasswort: ""
+  service:
+    # ClusterIP: nur im Cluster erreichbar; NodePort nur bewusst setzen
+    typ: ClusterIP
+    nodePort: 30080
+  speicher: 1Gi
+  protokoll:
+    # Zugriffsprotokoll von gunicorn (CRA Anhang I Teil I Nr. 2 Buchst. l); false schaltet es ab
+    zugriffe: true
+    # Ereignisdateien mindestens sechs Monate aufbewahren (Art. 19 und Art. 26 Abs. 6 AI Act)
+    aufbewahrungTage: 210
+
+ollama:
+  image: docker.io/ollama/ollama:0.40.19
+  modell: qwen3:4b-instruct
+  knoten: werk1
+  speicher: 10Gi
+
+# NetworkPolicies: nur der Lotse darf Ollama erreichen
+netzwerkregeln: true

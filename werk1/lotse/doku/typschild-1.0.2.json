@@ -1,0 +1,13 @@
+{
+  "produkt": "Bewerbungslotse",
+  "version": "1.0.2",
+  "chart": "bewerbungslotse 1.0.3",
+  "hersteller": "Beispielwerk GmbH",
+  "rechtsakte": ["VO (EU) 2024/2847"],
+  "verfahren": "interne Kontrolle (Modul A), Anhang VIII Teil I",
+  "normen": [],
+  "unterstuetzung_bis": "2032-12",
+  "erklaerung": "https://beispielwerk.example/bewerbungslotse/konformitaet",
+  "status": "entwurf",
+  "offen": ["d", "e", "h", "l", "m"]
+}

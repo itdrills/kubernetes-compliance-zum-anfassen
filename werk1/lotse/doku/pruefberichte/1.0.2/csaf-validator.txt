@@ -1,0 +1,2 @@
+2026/12/04 07:41:46 warn: no remote validator specified
+"/home/ubuntu/lotse/csaf/bw-sa-2026-001.json" passes the schema validation.

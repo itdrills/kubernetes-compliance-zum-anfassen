@@ -1,0 +1,45 @@
+{{- if .Values.netzwerkregeln }}
+# Grundregel: kein Pod im Namespace nimmt Verbindungen an
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: alles-zu
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+---
+# Ollama: nur vom Lotsen
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ollama-nur-vom-lotsen
+spec:
+  podSelector:
+    matchLabels:
+      app: ollama
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: lotse
+      ports:
+        - port: 11434
+---
+# Lotse: Port 8080 von überall (Service bzw. NodePort)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: lotse-port-8080
+spec:
+  podSelector:
+    matchLabels:
+      app: lotse
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - port: 8080
+{{- end }}

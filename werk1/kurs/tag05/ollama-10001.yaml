@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ollama-10001
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+  containers:
+    - name: ollama
+      image: docker.io/ollama/ollama:0.40.19
+      env:
+        - name: HOME
+          value: /ollama
+      volumeMounts:
+        - name: zuhause
+          mountPath: /ollama
+  volumes:
+    - name: zuhause
+      emptyDir: {}

@@ -1,0 +1,103 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lotse-admin
+type: Opaque
+stringData:
+  passwort: {{ required "lotse.adminPasswort fehlt – es gibt kein Standardpasswort" .Values.lotse.adminPasswort | quote }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lotse-daten
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.lotse.speicher }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lotse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lotse
+  template:
+    metadata:
+      labels:
+        app: lotse
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: lotse
+          image: {{ .Values.lotse.image }}
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OLLAMA_URL
+              value: http://ollama:11434
+            - name: MODELL
+              value: {{ .Values.ollama.modell }}
+            - name: ADMIN_PASSWORT
+              valueFrom:
+                secretKeyRef:
+                  name: lotse-admin
+                  key: passwort
+            {{- if .Values.lotse.protokoll.zugriffe }}
+            - name: GUNICORN_CMD_ARGS
+              value: "--access-logfile -"
+            {{- end }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /gesund
+              port: 8080
+          volumeMounts:
+            - name: daten
+              mountPath: /daten
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: daten
+          persistentVolumeClaim:
+            claimName: lotse-daten
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lotse
+spec:
+  type: {{ .Values.lotse.service.typ }}
+  selector:
+    app: lotse
+  ports:
+    - port: 8080
+      targetPort: 8080
+      {{- if eq .Values.lotse.service.typ "NodePort" }}
+      nodePort: {{ .Values.lotse.service.nodePort }}
+      {{- end }}

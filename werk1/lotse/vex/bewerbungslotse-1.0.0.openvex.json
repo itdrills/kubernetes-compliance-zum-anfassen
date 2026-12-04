@@ -1,0 +1,249 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://beispielwerk.example/vex/bewerbungslotse-1.0.0",
+  "author": "Beispielwerk GmbH, Produktsicherheit",
+  "timestamp": "2026-12-03T12:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "GHSA-f9vj-2wh5-fj8j",
+        "aliases": [
+          "CVE-2024-49766"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "safe_join ist nur unter Windows angreifbar; der Bewerbungslotse läuft nur im Linux-Container und ruft safe_join nicht auf.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-29vq-49wr-vm6x",
+        "aliases": [
+          "CVE-2026-27199"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "safe_join ist nur unter Windows angreifbar; der Bewerbungslotse läuft nur im Linux-Container und ruft safe_join nicht auf.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-hgf8-39gv-g3f2",
+        "aliases": [
+          "CVE-2025-66221"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "safe_join ist nur unter Windows angreifbar; der Bewerbungslotse läuft nur im Linux-Container und ruft safe_join nicht auf.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-87hc-h4r5-73f7",
+        "aliases": [
+          "CVE-2026-21860"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "safe_join ist nur unter Windows angreifbar; der Bewerbungslotse läuft nur im Linux-Container und ruft safe_join nicht auf.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-g6x2-hccm-hh4m",
+        "aliases": [
+          "CVE-2026-102598"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "safe_join ist nur unter Windows angreifbar; der Bewerbungslotse läuft nur im Linux-Container und ruft safe_join nicht auf.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-q2x7-8rv6-6q7h",
+        "aliases": [
+          "CVE-2024-56326"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/jinja2@3.1.4"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Die Sandbox von Jinja2 wird nicht verwendet; app.py rendert keine Vorlagen.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-cpwx-vrp4-4pq7",
+        "aliases": [
+          "CVE-2025-27516"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/jinja2@3.1.4"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Die Sandbox von Jinja2 wird nicht verwendet; app.py rendert keine Vorlagen.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-gmj6-6f8f-6699",
+        "aliases": [
+          "CVE-2024-56201"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/jinja2@3.1.4"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Die Sandbox von Jinja2 wird nicht verwendet; app.py rendert keine Vorlagen.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-124709"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.9-1~deb13u1"
+            },
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Die Lücke betrifft nur QUIC-Server. Der Bewerbungslotse spricht nur HTTP über TCP und nutzt OpenSSL nicht für QUIC.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-q34m-jh98-gwm2",
+        "aliases": [
+          "CVE-2024-49767"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:pypi/werkzeug@3.0.3"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Update auf Werkzeug 3.1.9 mit Version 1.0.1 des Bewerbungslotsen.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-12781"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/bewerbungslotse@sha256:b2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.12.16"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "status_notes": "Treffer nur über CPE; Prüfung, ob die Korrektur in Python 3.12.16 enthalten ist, läuft.",
+      "timestamp": "2026-12-03T12:00:00Z"
+    }
+  ]
+}

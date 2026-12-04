@@ -1,0 +1,189 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "title": "Bewerbungslotse: Dateien lesen und Akten unterschieben über Anlagen",
+    "lang": "de",
+    "publisher": {
+      "category": "vendor",
+      "name": "Beispielwerk GmbH",
+      "namespace": "https://beispielwerk.example"
+    },
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Bis Version 1.0.1 liefert GET /api/anlagen/<name> beliebige Dateien des Containers aus, und POST /api/bewerbungen/../anlagen legt Dateien im Datenordner ab. Version 1.0.2 behebt beides."
+      }
+    ],
+    "acknowledgments": [
+      {
+        "names": ["kiesel"],
+        "summary": "Meldung von BW-2026-001"
+      }
+    ],
+    "tracking": {
+      "id": "BW-SA-2026-001",
+      "status": "final",
+      "version": "2",
+      "initial_release_date": "2026-12-03T15:00:00.000Z",
+      "current_release_date": "2026-12-03T21:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-12-03T15:00:00.000Z",
+          "number": "1",
+          "summary": "Erstveröffentlichung"
+        },
+        {
+          "date": "2026-12-03T21:00:00.000Z",
+          "number": "2",
+          "summary": "Status: aktiv ausgenutzt"
+        }
+      ]
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Beispielwerk GmbH",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "Bewerbungslotse",
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "1.0.0",
+                "product": {
+                  "product_id": "BL-1.0.0",
+                  "name": "Bewerbungslotse 1.0.0",
+                  "product_identification_helper": {
+                    "purl": "pkg:oci/bewerbungslotse@sha256%3Ab2ff3085f27993b2f1767af32281662fcedf686c9c8340a84485b85295f0e26f?repository_url=werk1:5000/bewerbungslotse"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "1.0.1",
+                "product": {
+                  "product_id": "BL-1.0.1",
+                  "name": "Bewerbungslotse 1.0.1",
+                  "product_identification_helper": {
+                    "purl": "pkg:oci/bewerbungslotse@sha256%3A87e72e42d0ecc84eef601e079b05c0be8b0d979a6f86a30f76d1e2fbb92a657e?repository_url=werk1:5000/bewerbungslotse"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "1.0.2",
+                "product": {
+                  "product_id": "BL-1.0.2",
+                  "name": "Bewerbungslotse 1.0.2",
+                  "product_identification_helper": {
+                    "purl": "pkg:oci/bewerbungslotse@sha256%3A429c03a79bb7f60bd1d778a87e6d60558bbb0c4a18629f353aa0cea91f885d54?repository_url=werk1:5000/bewerbungslotse"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "ids": [
+        {
+          "system_name": "Beispielwerk",
+          "text": "BW-2026-001"
+        }
+      ],
+      "cwe": {
+        "id": "CWE-22",
+        "name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "GET /api/anlagen/<name> prüft den Pfad nicht. Ohne Anmeldung lassen sich alle Dateien lesen, die der Benutzer 10001 im Container lesen darf, zum Beispiel /etc/passwd und den Quelltext."
+        }
+      ],
+      "product_status": {
+        "known_affected": ["BL-1.0.0", "BL-1.0.1"],
+        "fixed": ["BL-1.0.2"]
+      },
+      "scores": [
+        {
+          "products": ["BL-1.0.0", "BL-1.0.1"],
+          "cvss_v3": {
+            "version": "3.1",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "baseScore": 5.3,
+            "baseSeverity": "MEDIUM"
+          }
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Auf Version 1.0.2 aktualisieren: helm upgrade mit Chart 1.0.2.",
+          "product_ids": ["BL-1.0.0", "BL-1.0.1"]
+        }
+      ],
+      "threats": [
+        {
+          "category": "exploit_status",
+          "details": "Aktiv ausgenutzt in einer Kundeninstallation mit Version 1.0.1.",
+          "date": "2026-12-03T20:25:53.000Z"
+        }
+      ]
+    },
+    {
+      "ids": [
+        {
+          "system_name": "Beispielwerk",
+          "text": "BW-2026-002"
+        }
+      ],
+      "cwe": {
+        "id": "CWE-22",
+        "name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "POST /api/bewerbungen/<nummer>/anlagen nimmt '..' als Nummer an und speichert die Datei dann im Datenordner. Ohne Anmeldung lassen sich so Akten mit erfundener Bewertung unterschieben."
+        }
+      ],
+      "product_status": {
+        "known_affected": ["BL-1.0.0", "BL-1.0.1"],
+        "fixed": ["BL-1.0.2"]
+      },
+      "scores": [
+        {
+          "products": ["BL-1.0.0", "BL-1.0.1"],
+          "cvss_v3": {
+            "version": "3.1",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH"
+          }
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "Auf Version 1.0.2 aktualisieren: helm upgrade mit Chart 1.0.2.",
+          "product_ids": ["BL-1.0.0", "BL-1.0.1"]
+        }
+      ],
+      "threats": [
+        {
+          "category": "exploit_status",
+          "details": "Aktiv ausgenutzt in einer Kundeninstallation mit Version 1.0.1.",
+          "date": "2026-12-03T20:25:53.000Z"
+        }
+      ]
+    }
+  ]
+}

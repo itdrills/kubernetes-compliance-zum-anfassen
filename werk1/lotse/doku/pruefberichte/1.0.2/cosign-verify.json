@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"werk1:5000/bewerbungslotse@sha256:429c03a79bb7f60bd1d778a87e6d60558bbb0c4a18629f353aa0cea91f885d54"},"image":{"docker-manifest-digest":"sha256:429c03a79bb7f60bd1d778a87e6d60558bbb0c4a18629f353aa0cea91f885d54"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]

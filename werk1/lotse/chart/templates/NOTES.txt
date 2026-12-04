@@ -1,0 +1,11 @@
+Bewerbungslotse {{ .Chart.AppVersion }} (Chart {{ .Chart.Version }}) ist installiert.
+
+Hersteller:      Beispielwerk GmbH
+Sicherheit:      security@beispielwerk.example
+Updates bis:     12/2032
+Anleitung:       helm show readme <chart>
+{{- if eq .Values.lotse.service.typ "NodePort" }}
+
+ACHTUNG: NodePort {{ .Values.lotse.service.nodePort }} ist von außen erreichbar.
+Akten sind mit ihrer Nummer ohne Anmeldung lesbar (Anhang II Nr. 5).
+{{- end }}

@@ -1,0 +1,47 @@
+# Aufbewahrung (Art. 19 AI Act): Ereignisdateien nach der festgelegten Frist löschen
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: lotse-protokoll-aufraeumen
+spec:
+  schedule: "17 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: aufraeumen
+              image: {{ .Values.lotse.image }}
+              command:
+                - find
+                - /daten/protokoll
+                - -name
+                - "ereignisse-*.jsonl"
+                - -mtime
+                - "+{{ .Values.lotse.protokoll.aufbewahrungTage }}"
+                - -print
+                - -delete
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: daten
+                  mountPath: /daten
+          volumes:
+            - name: daten
+              persistentVolumeClaim:
+                claimName: lotse-daten
